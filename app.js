@@ -19,6 +19,18 @@ const GALLERY_IMAGES = [
 const GOOGLE_SCRIPT_URL = "";
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Bilingual EN / বাংলা Toggle
+  const langToggle = document.getElementById("langToggle");
+  let currentLang = "en";
+  langToggle?.addEventListener("click", () => {
+    currentLang = currentLang === "en" ? "bn" : "en";
+    document.querySelectorAll("[data-en][data-bn]").forEach((el) => {
+      el.textContent = el.dataset[currentLang];
+    });
+    langToggle.textContent = currentLang === "en" ? "বাংলা" : "EN";
+    document.documentElement.lang = currentLang;
+  });
+
   // Sticky header shadow
   const header = document.getElementById("siteHeader");
   window.addEventListener("scroll", () => {
