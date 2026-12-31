@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
       form.address.value.trim() ? `Address: ${form.address.value.trim()}` : "",
       form.message.value.trim() ? `Query: ${form.message.value.trim()}` : ""
     ].filter(Boolean);
-    return `https://wa.me/919332226800?text=${encodeURIComponent(lines.join("\n"))}`;
+    return `https://wa.me/919475543142?text=${encodeURIComponent(lines.join("\n"))}`;
   }
 
   whatsappBtn?.addEventListener("click", () => {
@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
         Thank you, ${name}! Your admission enquiry for <strong>${cls}</strong> is ready.
         <div style="margin-top:0.6rem;display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
           <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-primary" style="padding:0.45rem 0.9rem;font-size:0.84rem;">Send Details on WhatsApp</a>
-          <a href="tel:+919332226800" style="font-size:0.84rem;font-weight:700;color:var(--emerald-800);">Or Call +91 93322 26800</a>
+          <a href="tel:+919475543142" style="font-size:0.84rem;font-weight:700;color:var(--emerald-800);">Or Call +91 94755 43142</a>
         </div>
       </div>
     `;
