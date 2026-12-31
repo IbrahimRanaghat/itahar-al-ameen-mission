@@ -15,6 +15,9 @@ const GALLERY_IMAGES = [
   { src: "assets/fb/campus-event-3.jpg", alt: "Annual Sports & Co-curricular Activities", cat: "Events" }
 ];
 
+// Paste your Google Apps Script Web App URL here once deployed:
+const GOOGLE_SCRIPT_URL = "";
+
 document.addEventListener("DOMContentLoaded", () => {
   // Sticky header shadow
   const header = document.getElementById("siteHeader");
@@ -109,10 +112,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderGallery();
 
-  // Enquiry Form
+  // Online Admission Enquiry Form (Google Sheet + WhatsApp + Reference ID)
   const enquiryForm = document.getElementById("enquiryForm");
   const formStatus = document.getElementById("formStatus");
-  enquiryForm?.addEventListener("submit", (e) => {
+  const whatsappBtn = document.getElementById("whatsappEnquiryBtn");
+
+  function buildWhatsAppUrl(form) {
+    const lines = [
+      "*Itahar Al-Ameen Mission — Admission Enquiry*",
+      `Student Name: ${form.studentName.value.trim()}`,
+      `Guardian Name: ${form.guardianName.value.trim()}`,
+      `Mobile: ${form.phone.value.trim()}`,
+      `Section: ${form.gender.value}`,
+      `Applying Class: ${form.targetClass.value}`,
+      `Study Mode: ${form.modePref.value}`,
+      form.prevSchool.value.trim() ? `Previous School: ${form.prevSchool.value.trim()}` : "",
+      form.address.value.trim() ? `Address: ${form.address.value.trim()}` : "",
+      form.message.value.trim() ? `Query: ${form.message.value.trim()}` : ""
+    ].filter(Boolean);
+    return `https://wa.me/919332226800?text=${encodeURIComponent(lines.join("\n"))}`;
+  }
+
+  whatsappBtn?.addEventListener("click", () => {
+    if (!enquiryForm.checkValidity()) {
+      enquiryForm.reportValidity();
+      return;
+    }
+    window.open(buildWhatsAppUrl(enquiryForm), "_blank", "noopener");
+  });
+
+  enquiryForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!enquiryForm.checkValidity()) {
       enquiryForm.reportValidity();
@@ -120,7 +149,37 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const name = enquiryForm.studentName.value.trim();
     const cls = enquiryForm.targetClass.value;
-    formStatus.textContent = `Thank you, ${name}! Your admission enquiry for ${cls} has been noted. Please call +91 93322 26800 for immediate counselling and admission form details.`;
+    const refId = `IAM-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const waUrl = buildWhatsAppUrl(enquiryForm);
+    const submitBtn = enquiryForm.querySelector('button[type="submit"]');
+
+    if (GOOGLE_SCRIPT_URL) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: new FormData(enquiryForm)
+        });
+      } catch (err) {
+        // Continue to show confirmation + WhatsApp option
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Admission Enquiry";
+      }
+    }
+
+    formStatus.innerHTML = `
+      <div style="margin-top:0.75rem;padding:0.9rem 1rem;background:var(--emerald-50);border:1px solid var(--emerald-100);border-radius:10px;">
+        <strong>Enquiry Recorded (${refId})</strong><br>
+        Thank you, ${name}! Your admission enquiry for <strong>${cls}</strong> is ready.
+        <div style="margin-top:0.6rem;display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+          <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-primary" style="padding:0.45rem 0.9rem;font-size:0.84rem;">Send Details on WhatsApp</a>
+          <a href="tel:+919332226800" style="font-size:0.84rem;font-weight:700;color:var(--emerald-800);">Or Call +91 93322 26800</a>
+        </div>
+      </div>
+    `;
     enquiryForm.reset();
   });
 });

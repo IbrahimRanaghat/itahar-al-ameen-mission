@@ -460,15 +460,33 @@
           </div>
 
           <form class="enquiry-form" id="enquiryForm" novalidate>
-            <h3 style="font-size:1.25rem;margin-bottom:1.1rem;color:var(--emerald-950);">Send an Enquiry</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.1rem;">
+              <h3 style="font-size:1.25rem;color:var(--emerald-950);margin:0;">Online Admission Enquiry Form</h3>
+              <span class="update-tag">Session 2026–27</span>
+            </div>
             <div class="form-grid">
               <div class="form-group">
-                <label for="studentName">Student / Guardian Name *</label>
-                <input type="text" id="studentName" name="studentName" required placeholder="Enter full name">
+                <label for="studentName">Student Full Name *</label>
+                <input type="text" id="studentName" name="studentName" required placeholder="Enter student's full name">
               </div>
               <div class="form-group">
-                <label for="phone">Mobile Number *</label>
+                <label for="guardianName">Guardian / Father's Name *</label>
+                <input type="text" id="guardianName" name="guardianName" required placeholder="Enter guardian's name">
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="phone">Mobile / WhatsApp Number *</label>
                 <input type="tel" id="phone" name="phone" required pattern="[0-9+\-\s]{10,15}" placeholder="+91 93322 26800">
+              </div>
+              <div class="form-group">
+                <label for="gender">Student Section *</label>
+                <select id="gender" name="gender" required>
+                  <option value="">Select Section</option>
+                  <option value="Boy's">Boy's Section</option>
+                  <option value="Girl's">Girl's Section</option>
+                </select>
               </div>
             </div>
 
@@ -490,7 +508,7 @@
                 </select>
               </div>
               <div class="form-group">
-                <label for="modePref">Study Mode</label>
+                <label for="modePref">Study Mode *</label>
                 <select id="modePref" name="modePref">
                   <option>Residential (Hostel)</option>
                   <option>Day Scholar</option>
@@ -498,13 +516,27 @@
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="message">Message / Query</label>
-              <textarea id="message" name="message" rows="3" placeholder="Questions about admission, hostel, scholarships, or campus visit..."></textarea>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="prevSchool">Previous School &amp; Last Class</label>
+                <input type="text" id="prevSchool" name="prevSchool" placeholder="School name &amp; last class passed">
+              </div>
+              <div class="form-group">
+                <label for="address">Village / Address</label>
+                <input type="text" id="address" name="address" placeholder="Village, Post, District">
+              </div>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Enquiry</button>
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <div class="form-group">
+              <label for="message">Message / Query</label>
+              <textarea id="message" name="message" rows="2" placeholder="Questions about admission test, hostel, scholarships, or campus visit..."></textarea>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <button type="submit" class="btn btn-primary" style="flex:1;min-width:200px;">Submit Admission Enquiry</button>
+              <button type="button" id="whatsappEnquiryBtn" class="btn btn-soft" style="flex:1;min-width:200px;">Send via WhatsApp</button>
+            </div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
