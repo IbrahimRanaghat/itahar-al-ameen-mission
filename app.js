@@ -131,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function buildWhatsAppUrl(form) {
     const lines = [
-      "*Itahar Al-Ameen Mission — Admission Enquiry*",
+      "*Itahar AL-Amin Mission — Admission Enquiry*",
       `Student Name: ${form.studentName.value.trim()}`,
       `Guardian Name: ${form.guardianName.value.trim()}`,
       `Mobile: ${form.phone.value.trim()}`,
